@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 
 def afficher_tableau(T, basis, var_names, n_total, c_obj=None, titre=""):
     """
-    Affiche le tableau du simplexe de manière formatée.
+    Affiche le tableau du simplexe 
     
     Paramètres:
     - T: Liste des lignes du tableau (coefficients des contraintes)
