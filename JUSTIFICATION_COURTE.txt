@@ -1,0 +1,41 @@
+# VERSION COURTE - À DIRE AU PROF EN 1 MINUTE
+
+## Mon Programme : Solveur Simplexe avec Interface Graphique
+
+Monsieur/Madame, mon programme résout des problèmes de programmation linéaire (maximisation et minimisation) en utilisant la méthode du simplexe.
+
+### Les 3 Fonctions Principales :
+
+**1️⃣ Fonction `solveur_simplexe_manuel()`**
+C'est le cœur du programme. Elle implémente l'algorithme du simplexe :
+- Crée le tableau du simplexe avec les variables d'écart
+- Effectue des pivotages itérativement
+- S'arrête quand la solution est optimale
+- Affiche chaque étape pour montrer le processus
+- Retourne les valeurs optimales des variables et la valeur de la fonction objectif
+
+**2️⃣ Fonction `tracer_2d()`**
+Elle crée un graphique pour visualiser la solution (pour les problèmes à 2 variables) :
+- Trace les droites de contraintes
+- Colore la région réalisable en vert
+- Marque la solution optimale avec un point rouge
+- Utilise scipy.optimize.linprog pour valider la solution
+
+**3️⃣ Classe `SimplexApp()` - Interface Graphique**
+Elle crée la fenêtre avec tous les éléments de l'interface :
+- Panneau gauche : saisie des paramètres et coefficients
+- Panneau droit haut : affichage du journal (résultats itération par itération)
+- Panneau droit bas : graphique 2D avec la région réalisable
+
+### Flux Simple :
+L'utilisateur lance le programme → interface Tkinter s'ouvre → il entre ses paramètres → clic sur RÉSOUDRE → le solveur calcule → résultats affichés + graphique
+
+**Les avantages** : Une interface conviviale au lieu de saisir dans la console, visualisation immédiate de la solution, et transparence totale sur le processus de résolution itérative du simplexe.
+
+---
+
+**Bibiliothèques utilisées** :
+- `numpy` pour les calculs matriciels
+- `tkinter` pour l'interface graphique
+- `matplotlib` pour les graphiques
+- `scipy.optimize.linprog` pour valider la solution

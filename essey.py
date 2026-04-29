@@ -13,14 +13,8 @@ def afficher_tableau(T, basis, var_names, n_total, c_obj=None, titre=""):
     - c_obj: Coefficients de la fonction objectif (optionnel)
     - titre: Titre du tableau (optionnel)
     """
-    col_w = 10
-    separateur = "-" * (8 + col_w * (n_total + 1))
-    if titre:
-        print(f"\n{'=' * len(separateur)}")
-        print(f"  {titre}")
-        print(f"{'=' * len(separateur)}")
-    else:
-        print(f"\n{separateur}")
+    col_w = 10  #ici pour structurer les colone de tab en 10 caracterec 
+    separateur = "-" * (8 + col_w * (n_total + 1))    #pour cree les separateur de tableaux ----
 
     header = f"{'Base':<8}" + "".join(f"{v:>{col_w}}" for v in var_names) + f"{'RHS':>{col_w}}"
     print(header)
@@ -66,6 +60,7 @@ def simplexe(n_vars, n_cons, obj_type, obj_coeffs, contraintes):
     n_slack = n_cons
     n_artif = n_cons
     n_total = n_vars + n_slack + n_artif
+
 
     var_names = [f"x{i+1}" for i in range(n_vars)]
     var_names += [f"s{j+1}" for j in range(n_slack)]
@@ -502,19 +497,14 @@ def main():
     Fonction principale qui gère l'interface utilisateur pour saisir le problème
     d'optimisation et lancer la résolution par la méthode du simplexe.
     """
-    print("\n╔══════════════════════════════════════════════╗")
-    print("║      SOLVEUR SIMPLEXE  —  MIN & MAX          ║")
-    print("║      Tableaux + Graphe matplotlib            ║")
-    print("╚══════════════════════════════════════════════╝\n")
-
     while True:
-        obj_type = input("Maximiser ou Minimiser ? (max/min) : ").strip().lower()
+        obj_type = input("Maximiser ou Minimiser ? : ").strip().lower()
         if obj_type in ('max', 'min'):
             break
         print("  ⚠  Tapez 'max' ou 'min'.")
 
-    n_vars = saisir_int("Nombre de variables  (1-6) : ", 1, 6)
-    n_cons = saisir_int("Nombre de contraintes(1-8) : ", 1, 8)
+    n_vars = saisir_int("Nombre de variables : " )
+    n_cons = saisir_int("Nombre de contraintes : ")
 
     print(f"\n─── Fonction objectif  {obj_type.upper()} Z ───")
     obj_coeffs = []
